@@ -111,13 +111,13 @@ fn enum_from_usize(ident: &Ident, variants: impl IntoIterator<Item = Variant>) -
 
             match val {
                 #(#variants_back)*
-                _ => panic!("Invalid enum discriminant"),
+                _ => unsafe { core::hint::unreachable_unchecked() },
             }
         }
     }
 }
 
-fn atomic_enum_new(ident: &Ident, atomic_ident: &Ident) -> TokenStream2 {
+fn atomic_enum_new(ident: &Ident) -> TokenStream2 {
     let atomic_ident_docs = format!(
         "Creates a new atomic [`{0}`].
 
@@ -407,7 +407,7 @@ pub fn atomic_enum(args: TokenStream, input: TokenStream) -> TokenStream {
     // Write the impl block for the atomic wrapper
     let enum_to_usize = enum_to_usize(&ident);
     let enum_from_usize = enum_from_usize(&ident, variants);
-    let atomic_enum_new = atomic_enum_new(&ident, &atomic_ident);
+    let atomic_enum_new = atomic_enum_new(&ident);
     let atomic_enum_into_inner = atomic_enum_into_inner(&ident);
     let atomic_enum_set = atomic_enum_set(&ident);
     let atomic_enum_get = atomic_enum_get(&ident);
