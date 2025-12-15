@@ -1,9 +1,4 @@
-#![forbid(
-    rust_2018_idioms,
-    future_incompatible,
-    elided_lifetimes_in_paths,
-    unsafe_code
-)]
+#![forbid(rust_2018_idioms, future_incompatible, elided_lifetimes_in_paths, unsafe_code)]
 #![warn(
     missing_debug_implementations,
     missing_docs,
@@ -378,14 +373,8 @@ fn debug_impl(atomic_ident: &Ident) -> TokenStream2 {
 /// ```
 pub fn atomic_enum(args: TokenStream, input: TokenStream) -> TokenStream {
     // Parse the input
-    let ItemEnum {
-        attrs,
-        vis,
-        ident,
-        generics,
-        variants,
-        ..
-    } = parse_macro_input!(input as ItemEnum);
+    let ItemEnum { attrs, vis, ident, generics, variants, .. } =
+        parse_macro_input!(input as ItemEnum);
 
     // We only support C-style enums: No generics, no fields
     if !generics.params.is_empty() {
